@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Question Timer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Chrome Extension</p>
+          <h1>Question Timer</h1>
+        </div>
+        <div id="sessionStatus" class="status-pill idle">Idle</div>
+      </header>
+
+      <section class="summary-grid" aria-label="Session summary">
+        <div class="summary-card">
+          <p>Total Time</p>
+          <strong id="totalTime">00:00:00</strong>
+        </div>
+        <div class="summary-card">
+          <p>Questions</p>
+          <strong id="questionCount">0</strong>
+        </div>
+      </section>
+
+      <section class="panel current-panel" aria-labelledby="currentHeading">
+        <div class="panel-header">
+          <h2 id="currentHeading">Current Question</h2>
+          <button id="exportPdfBtn" class="button ghost" type="button">Export PDF</button>
+        </div>
+
+        <div id="currentLabel" class="current-label">No active question</div>
+        <div id="currentTimer" class="current-timer">00:00.0</div>
+        <div id="currentStateLine" class="current-state-line">Use a shortcut or button to start Question 1.</div>
+
+        <div class="control-grid">
+          <button id="startNextBtn" class="button primary" type="button">Start Next</button>
+          <button id="stopBtn" class="button" type="button">Stop</button>
+          <button id="pauseResumeBtn" class="button" type="button">Pause</button>
+          <button id="resetBtn" class="button danger" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="questionsHeading">
+        <div class="panel-header">
+          <h2 id="questionsHeading">Question Times</h2>
+          <button id="clearSessionBtn" class="button ghost danger-text" type="button">Clear Session</button>
+        </div>
+        <div id="questionsEmpty" class="empty-state">No questions yet. Start with `Ctrl/Command + Shift + 1`.</div>
+        <div id="questionsList" class="questions-list" role="list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel shortcuts-panel" aria-labelledby="shortcutsHeading">
+        <div class="panel-header">
+          <h2 id="shortcutsHeading">Shortcuts</h2>
+        </div>
+        <div id="shortcutList" class="shortcut-list"></div>
+        <p class="helper-text">
+          Change shortcuts in <span class="mono">chrome://extensions/shortcuts</span>.
+        </p>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script src="popup.js"></script>
+  </body>
+  </html>
